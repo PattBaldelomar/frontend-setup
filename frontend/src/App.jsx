@@ -5,6 +5,11 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const NODE_API = import.meta.env.VITE_NODE_API;
+const PY_API = import.meta.env.VITE_PY_API;
+
+fetch(`${NODE_API}/api/health`)
+fetch(`${PY_API}/api/health`)
 
   return (
     <>

@@ -4,7 +4,16 @@ const cors = require("cors");
 const app = express();
 
 // Allow frontend to call APIs during dev
-app.use(cors());
+app.use(cors({
+  origin: "*",
+  methods: ["GET","POST","PUT","PATCH","DELETE","OPTIONS"],
+  allowedHeaders: ["Content-Type","Authorization"],
+}));
+
+app.get("/api/health", (req, res) => {
+  res.json({ ok: true, service: "node-backend" });
+});
+
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
